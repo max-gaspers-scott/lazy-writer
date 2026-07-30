@@ -1,4 +1,9 @@
 use edit::edit;
+use inquire::{
+    Editor, Text,
+    error::InquireResult,
+    ui::{Color, RenderConfig, Styled},
+};
 /// A simple programe that handels getting userinput and error haneling
 
 pub fn get_input(msg: &str) -> String {
@@ -13,14 +18,13 @@ pub fn get_input(msg: &str) -> String {
     };
 
     if usr_msg == "vim" {
-        let edited_text = match edit("type message here") {
+        match inquire::Editor::new("type your message").prompt() {
             Ok(t) => t,
             Err(e) => {
                 println!("error: {}, try again", e);
                 get_input(msg)
             }
-        };
-        edited_text
+        }
     } else {
         usr_msg
     }

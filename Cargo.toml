@@ -1,6 +1,6 @@
 [package]
 name = "cool_cli_input"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2024"
 
 description = "gets text input from user for cli apps"
@@ -13,3 +13,4 @@ categories = ["development-tools"]
 
 [dependencies]
 edit = "0.1.5"
+inquire = { version = "0.9.4", features = ["editor"] }
