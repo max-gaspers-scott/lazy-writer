@@ -1,10 +1,12 @@
+//! `cool_cli_input` lets you switch between quick text input and vim style editing
+//! even mid typing
+//! add 'vim' to the end of you input and hit enter to switch to vim mode
+//! ```rust,ignore
+//! let msg = "add text or use vim for long edits edit".to_string();
+//! let output = cool_cli_input::get_input(&msg);
+//! print!("you typed: "{output}");
+
 use edit::edit;
-use inquire::{
-    Editor, Text,
-    error::InquireResult,
-    ui::{Color, RenderConfig, Styled},
-};
-/// A simple programe that handels getting userinput and error haneling
 
 pub fn get_input(msg: &str) -> String {
     println!("{msg}");
@@ -17,8 +19,13 @@ pub fn get_input(msg: &str) -> String {
         }
     };
 
-    if usr_msg == "vim" {
-        match inquire::Editor::new("type your message").prompt() {
+    if usr_msg.ends_with("vim") {
+        let mut new_str = usr_msg.clone();
+        // get rid of the vim letters
+        new_str.pop();
+        new_str.pop();
+        new_str.pop();
+        match edit(new_str) {
             Ok(t) => t,
             Err(e) => {
                 println!("error: {}, try again", e);
