@@ -1,11 +1,11 @@
 [package]
 name = "lazy-writer"
-version = "0.2.2"
+version = "0.2.3"
 edition = "2024"
 
 description = "gets text input from user for cli apps"
 license = "Apache-2.0"
-repository = "https://github.com/max-gaspers-scott/cli_input"
+repository = "https://github.com/max-gaspers-scott/lazy-writer"
 homepage = "https://max-gaspers-scott.team-stingray.com/cli_input"
 readme = "README.md"
 keywords = ["utility", "cli"]

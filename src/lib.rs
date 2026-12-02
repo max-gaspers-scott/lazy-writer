@@ -1,9 +1,9 @@
-//! `cool_cli_input` lets you switch between quick text input and vim style editing
+//! `lazy_writer` lets you switch between quick text input and vim style editing
 //! even mid typing
 //! add 'vim' to the end of you input and hit enter to switch to vim mode
 //! ```rust,ignore
 //! let msg = "add text or use vim for long edits edit".to_string();
-//! let output = cool_cli_input::get_input(&msg);
+//! let output = lazy_writer::get_input(&msg);
 //! print!("you typed: "{output}");
 
 use edit::edit;
