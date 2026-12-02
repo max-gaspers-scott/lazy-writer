@@ -25,7 +25,7 @@ dependencies = [
 
 [[package]]
 name = "cool_cli_input"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "edit",
  "inquire",
