@@ -24,14 +24,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "cool_cli_input"
-version = "0.2.2"
-dependencies = [
- "edit",
- "inquire",
-]
-
-[[package]]
 name = "crossterm"
 version = "0.29.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -169,6 +161,14 @@ dependencies = [
  "tempfile",
  "unicode-segmentation",
  "unicode-width",
+]
+
+[[package]]
+name = "lazy-writer"
+version = "0.2.2"
+dependencies = [
+ "edit",
+ "inquire",
 ]
 
 [[package]]

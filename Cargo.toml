@@ -1,5 +1,5 @@
 [package]
-name = "cool_cli_input"
+name = "lazy-writer"
 version = "0.2.2"
 edition = "2024"
 

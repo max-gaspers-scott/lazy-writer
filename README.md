@@ -1,11 +1,12 @@
-# CLI Input
+# Lazy Writer
+## Vim when you need it, and not when you don`t.
 
-Very simple way to get text input from user, retries on error
-
-it allows the user to enter there message with an editor like vim if the type "vim" as their message. 
+It allows the user to enter there input for a terminal application.
+At any point the user can type "vim" and hit enter to go into vim for edits
+without loosing there text
 
 ```rust
-use user_input::get_input;
+use lazy_writer::get_input;
 
 main(){
     let input = get_input("what is your message");
@@ -14,4 +15,4 @@ main(){
 }
 ```
 
-see examples.rs for more examples
+See examples.rs for more examples
