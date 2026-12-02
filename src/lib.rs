@@ -1,6 +1,7 @@
 use edit::edit;
 use inquire::{
     Editor, Text,
+    TextPromptAction::UseCurrentSuggestion,
     error::InquireResult,
     ui::{Color, RenderConfig, Styled},
 };
@@ -17,8 +18,12 @@ pub fn get_input(msg: &str) -> String {
         }
     };
 
-    if usr_msg == "vim" {
-        match inquire::Editor::new("type your message").prompt() {
+    if usr_msg.ends_with("vim") {
+        let mut new_str = usr_msg.clone();
+        new_str.pop();
+        new_str.pop();
+        new_str.pop();
+        match edit(new_str) {
             Ok(t) => t,
             Err(e) => {
                 println!("error: {}, try again", e);
