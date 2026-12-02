@@ -2,7 +2,7 @@
 
 Very simple way to get text input from user, retries on error
 
-it allows the user to enter there message with an editor like vim if the type "vim" as thier message. 
+it allows the user to enter there message with an editor like vim if the type "vim" as their message. 
 
 ```rust
 use user_input::get_input;
