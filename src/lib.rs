@@ -8,31 +8,41 @@
 
 use edit::edit;
 
+use regex::Regex;
+
 pub fn get_input(msg: &str) -> String {
     println!("{msg}");
-    let mut input = String::new();
-    let usr_msg = match std::io::stdin().read_line(&mut input) {
-        Ok(_) => input.trim().to_string(),
-        Err(e) => {
-            println!("error getting input: {e}");
-            get_input(msg)
-        }
-    };
-
-    if usr_msg.ends_with("vim") {
-        let mut new_str = usr_msg.clone();
-        // get rid of the vim letters
-        new_str.pop();
-        new_str.pop();
-        new_str.pop();
-        match edit(new_str) {
-            Ok(t) => t,
+    let mut user_msg = String::new();
+    loop {
+        match std::io::stdin().read_line(&mut user_msg) {
+            Ok(_) => {
+                user_msg = user_msg.trim().to_string();
+                break;
+            }
             Err(e) => {
-                println!("error: {}, try again", e);
-                get_input(msg)
+                println!("error: {e}. will try again");
+            }
+        };
+    }
+
+    if user_msg.ends_with("vim") {
+        let mut new_str = user_msg.clone();
+        // get rid of the vim letters
+        // TODO: note to self, your better tha this :(
+        new_str.pop();
+        new_str.pop();
+        new_str.pop();
+        loop {
+            match edit(&new_str) {
+                Ok(t) => {
+                    user_msg = t;
+                    break;
+                }
+                Err(e) => {
+                    println!("error: {}, try again", e);
+                }
             }
         }
-    } else {
-        usr_msg
     }
+    user_msg
 }
