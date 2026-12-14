@@ -7,8 +7,8 @@
 //! print!("you typed: "{output}");
 
 use edit::edit;
-
 use regex::Regex;
+use std::str::FromStr;
 
 pub fn pattern_input(msg: &str, regx: Regex) -> String {
     println!("{msg}");
@@ -29,9 +29,7 @@ pub fn pattern_input(msg: &str, regx: Regex) -> String {
         let mut new_str = user_msg.clone();
         // get rid of the vim letters
         // TODO: note to self, your better than this :(
-        new_str.pop();
-        new_str.pop();
-        new_str.pop();
+        let _ = new_str.split_off(new_str.len() - 3);
         loop {
             match edit(&new_str) {
                 Ok(t) => {
@@ -71,10 +69,8 @@ pub fn user_input(msg: &str) -> String {
     if user_msg.ends_with("vim") {
         let mut new_str = user_msg.clone();
         // get rid of the vim letters
-        // TODO: note to self, your better than this :(
-        new_str.pop();
-        new_str.pop();
-        new_str.pop();
+        let _ = new_str.split_off(new_str.len() - 3);
+        println!("str aver vim remove {new_str}");
         loop {
             match edit(&new_str) {
                 Ok(t) => {
@@ -89,4 +85,26 @@ pub fn user_input(msg: &str) -> String {
     }
 
     user_msg
+}
+
+pub fn input<T>() -> T
+where
+    T: FromStr,
+{
+    let parced_val;
+    loop {
+        let mut user_input = String::new();
+        std::io::stdin().read_line(&mut user_input).unwrap();
+
+        match user_input.parse::<T>() {
+            Ok(v) => {
+                parced_val = v;
+                break;
+            }
+            Err(_) => {
+                println!("error parcing your input");
+            }
+        }
+    }
+    parced_val
 }
