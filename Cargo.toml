@@ -14,3 +14,4 @@ categories = ["development-tools"]
 [dependencies]
 edit = "0.1.5"
 inquire = { version = "0.9.4", features = ["editor"] }
+regex = "1.13.2"
