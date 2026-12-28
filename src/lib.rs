@@ -8,6 +8,7 @@
 
 use edit::edit;
 use regex::Regex;
+use rpassword::read_password;
 use std::str::FromStr;
 
 pub fn pattern_input(msg: &str, regx: Regex) -> String {
@@ -107,4 +108,9 @@ where
         }
     }
     parced_val
+}
+
+pub fn passwor_input(prompt: &str) -> String {
+    println!("{prompt}");
+    rpassword::prompt_password("Your password: ").unwrap()
 }

@@ -3,6 +3,8 @@ use regex::Regex;
 use std::str::FromStr;
 
 fn main() {
+    let p = lazy_writer::passwor_input("whats a password");
+    println!("password is {p}");
     let msg = "type text for use vim for long edits (user input)".to_string();
     let patter_output = lazy_writer::user_input(&msg);
     println!("{patter_output}");
