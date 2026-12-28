@@ -1,6 +1,6 @@
 [package]
 name = "lazy-writer"
-version = "0.2.3"
+version = "0.2.4"
 edition = "2024"
 
 description = "gets text input from user for cli apps"
@@ -15,3 +15,4 @@ categories = ["development-tools"]
 edit = "0.1.5"
 inquire = { version = "0.9.4", features = ["editor"] }
 regex = "1.13.2"
+rpassword = "8.0.0"
