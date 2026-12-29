@@ -10,15 +10,15 @@ fn main() {
     println!("{patter_output}");
 
     let msg = "type text for use vim for long edits (pattern input)".to_string();
-    let patter_output = lazy_writer::pattern_input(&msg, Regex::new(r"\d+").unwrap());
+    let patter_output = lazy_writer::regex_input(&msg, Regex::new(r"\d+").unwrap());
     println!("{patter_output}");
 
     println!("enter a number:");
-    let a = lazy_writer::input::<i32>();
+    let a = lazy_writer::typed_input::<i32>();
     println!("{a}");
 
     println!("enter a string:");
-    let b = lazy_writer::input::<String>();
+    let b = lazy_writer::typed_input::<String>();
     println!("{b}");
 
     #[derive(Debug)]
@@ -46,7 +46,7 @@ fn main() {
     }
 
     println!("enter a MyStruc:");
-    let c = lazy_writer::input::<MyStruc>();
+    let c = lazy_writer::typed_input::<MyStruc>();
 
     print!("{:?}", c);
 }

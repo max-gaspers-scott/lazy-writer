@@ -1,6 +1,6 @@
 [package]
 name = "lazy-writer"
-version = "0.2.6"
+version = "0.2.7"
 edition = "2024"
 
 description = "gets text input from user for cli apps"
