@@ -3,15 +3,14 @@
 //! add 'vim' to the end of you input and hit enter to switch to vim mode
 //! ```rust,ignore
 //! let msg = "add text or use vim for long edits edit".to_string();
-//! let output = lazy_writer::get_input(&msg);
+//! let output = lazy_writer::user_input(&msg);
 //! print!("you typed: "{output}");
 
 use edit::edit;
 use regex::Regex;
-use rpassword::read_password;
 use std::str::FromStr;
 
-pub fn pattern_input(msg: &str, regx: Regex) -> String {
+pub fn regex_input(msg: &str, regx: Regex) -> String {
     println!("{msg}");
     let mut user_msg = String::new();
     loop {
@@ -46,7 +45,7 @@ pub fn pattern_input(msg: &str, regx: Regex) -> String {
 
     if !regx.is_match(&user_msg.to_string()) {
         println!("that does not match the correct pattern");
-        user_msg = pattern_input(msg, regx.clone());
+        user_msg = regex_input(msg, regx.clone());
     }
 
     user_msg
@@ -88,7 +87,7 @@ pub fn user_input(msg: &str) -> String {
     user_msg
 }
 
-pub fn input<T>() -> T
+pub fn typed_input<T>() -> T
 where
     T: FromStr,
 {
