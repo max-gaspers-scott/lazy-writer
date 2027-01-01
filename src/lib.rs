@@ -113,3 +113,23 @@ pub fn passwor_input(prompt: &str) -> String {
     println!("{prompt}");
     rpassword::prompt_password("Your password: ").unwrap()
 }
+
+pub struct PresistantInput {
+    pub commands: Vec<String>,
+}
+impl PresistantInput {
+    pub fn new() -> PresistantInput {
+        PresistantInput { commands: vec![] }
+    }
+    pub fn get_input(&mut self, msg: &str) -> String {
+        let temp = user_input(msg);
+        self.commands.push(temp.clone());
+        temp
+    }
+}
+
+impl Default for PresistantInput {
+    fn default() -> Self {
+        Self::new()
+    }
+}
