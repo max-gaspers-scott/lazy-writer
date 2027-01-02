@@ -1,14 +1,9 @@
-use lazy_writer::user_input;
 use regex::Regex;
 
 use std::str::FromStr;
 
 fn main() {
-    let first = user_input("enter somthing");
-    println!("{first}");
-    let mut commands = lazy_writer::PresistantInput::new();
-    let com = commands.get_input("command");
-    println!("{com}");
+    lazy_writer::prefix_tree();
 
     let p = lazy_writer::passwor_input("whats a password");
     println!("password is {p}");

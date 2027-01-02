@@ -8,7 +8,13 @@
 
 use edit::edit;
 use regex::Regex;
+use std::io::{self, Write};
 use std::str::FromStr;
+
+use crossterm::{
+    event::{self, Event, KeyCode, KeyEventKind},
+    terminal::{disable_raw_mode, enable_raw_mode},
+};
 
 pub fn regex_input(msg: &str, regx: Regex) -> String {
     println!("{msg}");
@@ -52,6 +58,24 @@ pub fn regex_input(msg: &str, regx: Regex) -> String {
 }
 
 pub fn user_input(msg: &str) -> String {
+    enable_raw_mode().unwrap();
+    loop {
+        if let Event::Key(key) = event::read().unwrap() {
+            // Filter for Press events so Windows doesn't trigger twice (Press + Release)
+            if key.kind == KeyEventKind::Press {
+                match key.code {
+                    KeyCode::Up => {
+                        println!("Up arrow pressed!\r");
+                    }
+                    KeyCode::Esc | KeyCode::Char('q') => {
+                        break;
+                    }
+                    _ => {}
+                }
+            }
+        }
+    }
+    disable_raw_mode().unwrap();
     println!("{msg}");
     let mut user_msg = String::new();
     loop {
@@ -133,3 +157,46 @@ impl Default for PresistantInput {
         Self::new()
     }
 }
+fn clear_term() {
+    io::stdout().flush().unwrap();
+    print!("\x1B[2J");
+}
+fn reset_curser() {
+    print!("\x1B[H");
+}
+pub fn prefix_tree() -> io::Result<()> {
+    clear_term();
+    reset_curser();
+
+    enable_raw_mode()?;
+    let mut input = String::new();
+
+    loop {
+        print!("\x1b[0;0H");
+        println!("Type something (Esc to quit):");
+        if let Event::Key(key) = event::read()? {
+            match key.code {
+                KeyCode::Char(c) => input.push(c),
+                KeyCode::Backspace => {
+                    input.pop();
+                    clear_term();
+                }
+
+                // KeyCode::Enter => input.push('\n'),
+                KeyCode::Esc => break,
+                _ => {}
+            }
+        }
+        clear_term();
+        print!("\x1b[3;1H");
+        print!("{input}");
+        println!("\x1B[31mhello");
+        println!("\x1B[0m");
+    }
+
+    disable_raw_mode()?;
+    Ok(())
+}
+// pub fn prefix_tree() -> String {
+//
+// }
